@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAWKINS NATIONAL LAB: OVERRIDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Creepster&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <!-- INTRO SPLASH SEQUENCE (Translated from Pygame script) -->
+    <div id="intro-splash">
+        <h1 class="netflix-logo">N</h1>
+    </div>
+
+    <div id="stranger-title-splash">
+        <h1 class="st-title-logo font-stranger solid">STRANGER THINGS</h1>
+    </div>
+
+    <div class="crt-overlay"></div>
+    <div class="vignette"></div>
+    <div class="scanlines"></div>
+
+    <!-- 
+       ============================================================================= 
+       HAWKINS OS - THE ULTIMATE STATE MACHINE
+       Featuring Intertwined Phasing and Permanent CSS Powers
+       =============================================================================
+    -->
+
+    <form id="game-form">
+
+        <!-- ================= TRACKER: PHASE 0 (POWERS) ================= -->
+        <input type="radio" id="power-sprint" name="power" class="state-tracker" autocomplete="off">
+        <input type="radio" id="power-tank" name="power" class="state-tracker" autocomplete="off">
+        <input type="radio" id="power-psychic" name="power" class="state-tracker" autocomplete="off">
+
+        <!-- GAME START CHOKEPOINT -->
+        <input type="radio" id="start-game" name="menu" class="state-tracker" autocomplete="off">
+
+        <!-- ================= TRACKER: PHASE 1 (THE COMPANION) ================= -->
+        <input type="radio" id="chose-mike" name="phase1" class="state-tracker" autocomplete="off">
+        <input type="radio" id="chose-eleven" name="phase1" class="state-tracker" autocomplete="off">
+        <input type="radio" id="chose-dustin" name="phase1" class="state-tracker" autocomplete="off">
+
+        <!-- ================= TRACKER: PHASE 2 (THE DIVERTED PATHS) ================= -->
+        <!-- If Mike: -->
+        <input type="radio" id="mike-route-infirmary" name="phase2_mike" class="state-tracker" autocomplete="off">
+        <input type="radio" id="mike-route-armory" name="phase2_mike" class="state-tracker" autocomplete="off">
+        <!-- If Eleven: -->
+        <input type="radio" id="el-route-rift" name="phase2_eleven" class="state-tracker" autocomplete="off">
+        <input type="radio" id="el-route-seal" name="phase2_eleven" class="state-tracker" autocomplete="off">
+        <!-- If Dustin: -->
+        <input type="radio" id="dustin-route-radio" name="phase2_dustin" class="state-tracker" autocomplete="off">
+        <input type="radio" id="dustin-route-run" name="phase2_dustin" class="state-tracker" autocomplete="off">
+
+
+        <!-- ================= TRACKER: PHASE 3 (THE TOOLKIT) ================= -->
+        <!-- If Mike @ Infirmary (Needs Medical) -->
+        <input type="radio" id="m-med-gauze" name="phase3_m_inf" class="state-tracker" autocomplete="off">
+        <input type="radio" id="m-med-adrenaline" name="phase3_m_inf" class="state-tracker" autocomplete="off">
+        <!-- If Mike @ Armory (Needs Firepower) -->
+        <input type="radio" id="m-arm-shotgun" name="phase3_m_arm" class="state-tracker" autocomplete="off">
+        <input type="radio" id="m-arm-flare" name="phase3_m_arm" class="state-tracker" autocomplete="off">
+
+        <!-- If Eleven @ Rift (Needs Survival) -->
+        <input type="radio" id="el-rift-hazmat" name="phase3_el_rift" class="state-tracker" autocomplete="off">
+        <input type="radio" id="el-rift-bait" name="phase3_el_rift" class="state-tracker" autocomplete="off">
+        <!-- If Eleven @ Seal (Needs Tech) -->
+        <input type="radio" id="el-seal-welder" name="phase3_el_seal" class="state-tracker" autocomplete="off">
+        <input type="radio" id="el-seal-emp" name="phase3_el_seal" class="state-tracker" autocomplete="off">
+
+        <!-- If Dustin @ Radio (Needs Comms) -->
+        <input type="radio" id="d-rad-freq" name="phase3_d_rad" class="state-tracker" autocomplete="off">
+        <!-- If Dustin @ Run (Needs Trap) -->
+        <input type="radio" id="d-run-meat" name="phase3_d_run" class="state-tracker" autocomplete="off">
+
+
+        <!-- ================= TRACKER: PHASE 4 (THE INFILTRATION) ================= -->
+        <input type="radio" id="p4-frontal" name="phase4" class="state-tracker" autocomplete="off">
+        <input type="radio" id="p4-stealth" name="phase4" class="state-tracker" autocomplete="off">
+        <input type="radio" id="p4-hack" name="phase4" class="state-tracker" autocomplete="off">
+
+        <!-- ================= TRACKER: PHASE 5 (ENDINGS) ================= -->
+        <input type="radio" id="end-trigger" name="endings" class="state-tracker" autocomplete="off">
+
+
+        <!-- HUD FOR POWERS -->
+        <div id="hud">
+            SYSTEM STATUS: <span class="blink">[ONLINE]</span> |
+            CLASS: <span class="hud-power-text none">UNKNOWN</span>
+            <span class="hud-power-text sprint" style="color:#00ffff;">THE SPRINTER (15s TIMER)</span>
+            <span class="hud-power-text tank" style="color:#E50914;">THE TANK (EXTRA LIFE)</span>
+            <span class="hud-power-text psych" style="color:#d4af37;">THE PSYCHIC (TRUE SIGHT)</span>
+        </div>
+
+        <div id="game-container">
+
+            <!-- ================= PHASE 0: CHOOSE CLASS ================= -->
+            <div id="phase-0" class="scene terminal-box">
+                <h1 class="title font-stranger glitch" data-text="HAWKINS BREACH">HAWKINS BREACH</h1>
+                <p class="sys-text">> INITIATING SUBJECT SELECTION PROTOCOL...</p>
+                <p class="sys-text">> SELECT LATENT ABILITY BEFORE ENTERING THE FACILITY.</p>
+
+                <div class="door-container door-container-3">
+                    <div class="door-wrapper">
+                        <div class="door-glow cyan-glow"></div><label for="power-sprint" class="door cmd-door"><span
+                                class="door-text">[ 1 ] SPRINT<br>(15s TIME)</span></label>
+                    </div>
+                    <div class="door-wrapper">
+                        <div class="door-glow red-glow"></div><label for="power-tank" class="door cmd-door"><span
+                                class="door-text">[ 2 ] TANK<br>(EXTRA LIFE)</span></label>
+                    </div>
+                    <div class="door-wrapper">
+                        <div class="door-glow gold-glow"></div><label for="power-psychic" class="door cmd-door"><span
+                                class="door-text">[ 3 ] PSYCHIC<br>(TRUE SIGHT)</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- START GAME CHOKE (APPEARS AFTER POWER PICK) -->
+            <div id="start-node" class="scene terminal-box hidden-node">
+                <p class="sys-text">> ABILITY REGISTERED.</p>
+                <div class="door-container">
+                    <div class="door-wrapper">
+                        <div class="door-glow execute-glow-box"></div><label for="start-game"
+                            class="door cmd-door execute-door"><span class="door-text">> ENTER DANGER ZONE << /span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+            <!-- ================= PHASE 1 ================= -->
+            <div id="scene-1" class="scene terminal-box game-level">
+                <h2 class="alert-text heartbeat">> BREACH DETECTED IN SECTOR 4 << /h2>
+                        <br>
+                        <p class="sys-text">
+                            > MIDDLE SCHOOL HALLWAY COMPROMISED.<br>
+                            > DEMOGORGON ENTITY PRESENT.<br>
+                            > MIKE Wheeler pinned by debris.<br>
+                            > ELEVEN captured by rift tentacle.<br>
+                            > DUSTIN cornered by Demodogs.<br>
+                            > CRITICAL WARNING: ONLY ONE SUBJECT CAN BE EXTRACTED.<br>
+                        </p>
+
+                        <div class="timer-bar-container">
+                            <div class="timer-bar anim-timer"></div>
+                        </div>
+
+                        <!-- 3 PHYSICAL DOORS FOR PHASE 1 -->
+                        <div class="door-container door-container-3">
+                            <div class="door-wrapper">
+                                <div class="door-glow option-a-glow"></div><label for="chose-mike"
+                                    class="door cmd-door"><span class="door-text">> EXTRACT: MIKE</span></label>
+                            </div>
+                            <div class="door-wrapper">
+                                <div class="door-glow option-b-glow"></div><label for="chose-eleven"
+                                    class="door cmd-door"><span class="door-text">> EXTRACT: ELEVEN</span></label>
+                            </div>
+                            <div class="door-wrapper">
+                                <div class="door-glow option-c-glow"></div><label for="chose-dustin"
+                                    class="door cmd-door psychic-hint"><span class="door-text">> EXTRACT:
+                                        DUSTIN</span></label>
+                            </div>
+                        </div>
+
+                        <div class="timeout-screen anim-timeout">
+                            <h1 class="alert-text flash-anim">SYSTEM FAILURE</h1>
+                            <p class="sys-text">ENTITY CONSUMED YOU.</p>
+                            <button type="reset" class="cmd-btn">SYSTEM REBOOT</button>
+                            <!-- EXTRA LIFE TANK BUTTON (ONLY SHOWS IF TANK SELECTED) -->
+                            <label for="start-game" class="cmd-btn tank-rez">> DEPLOY EXTRA LIFE << /label>
+                        </div>
+            </div>
+
+
+            <!-- ================= PHASE 2 (INTERCONNECTED) ================= -->
+
+            <!-- IF MIKE WAS EXTRACTED: -->
+            <div id="scene-2-mike" class="scene terminal-box game-level">
+                <p class="sys-text">
+                    > MIKE EXTRACTED. ELEVEN & DUSTIN TERMINATED.<br><br>
+                    > ELEVEN'S BODY LEFT BEHIND. MIKE INSISTS ON CARRYING HER CORPSE.<br>
+                    > DEMODOGS APPROACHING.<br>
+                    > SELECT DESTINATION DOORS:<br>
+                </p>
+                <div class="timer-bar-container">
+                    <div class="timer-bar anim-timer"></div>
+                </div>
+                <div class="door-container door-container-2">
+                    <div class="door-wrapper">
+                        <div class="door-glow option-b-glow"></div><label for="mike-route-infirmary"
+                            class="door cmd-door"><span class="door-text">> ROUTE: INFIRMARY<br>(Save
+                                Her)</span></label>
+                    </div>
+                    <div class="door-wrapper">
+                        <div class="door-glow option-a-glow"></div><label for="mike-route-armory"
+                            class="door cmd-door psychic-hint"><span class="door-text">> ROUTE: ARMORY<br>(Abandon
+                                Her)</span></label>
+                    </div>
+                </div>
+                <div class="timeout-screen anim-timeout">
+                    <h1 class="alert-text flash-anim">OVERRUN</h1><button type="reset" class="cmd-btn">SYSTEM
+                        REBOOT</button><label for="start-game" class="cmd-btn tank-rez">> DEPLOY EXTRA LIFE << /label>
+                </div>
+            </div>
+
+            <!-- IF ELEVEN WAS EXTRACTED: -->
+            <div id="scene-2-eleven" class="scene terminal-box game-level">
+                <p class="sys-text">
+                    > ELEVEN EXTRACTED. MIKE & DUSTIN DRAGGED TO UPSIDE DOWN.<br><br>
+                    > RIFT IS STABLE, BUT LEAKING TOXINS. ELEVEN DEMANDS WE ENTER TO FIND MIKE.<br>
+                    > SELECT DIRECTIVE:<br>
+                </p>
+                <div class="timer-bar-container">
+                    <div class="timer-bar anim-timer"></div>
+                </div>
+                <div class="door-container door-container-2">
+                    <div class="door-wrapper">
+                        <div class="door-glow option-c-glow"></div><label for="el-route-rift"
+                            class="door cmd-door"><span class="door-text">> DIRECTIVE: ENTER RIFT</span></label>
+                    </div>
+                    <div class="door-wrapper">
+                        <div class="door-glow option-b-glow"></div><label for="el-route-seal"
+                            class="door cmd-door psychic-hint"><span class="door-text">> DIRECTIVE: SEAL
+                                RIFT</span></label>
+                    </div>
+                </div>
+                <div class="timeout-screen anim-timeout">
+                    <h1 class="alert-text flash-anim">TOXICITY FATAL</h1><button type="reset" class="cmd-btn">SYSTEM
+                        REBOOT</button><label for="start-game" class="cmd-btn tank-rez">> DEPLOY EXTRA LIFE << /label>
+                </div>
+            </div>
+
+            <!-- IF DUSTIN WAS EXTRACTED: -->
+            <div id="scene-2-dustin" class="scene terminal-box game-level">
+                <p class="sys-text">
+                    > DUSTIN EXTRACTED. MIKE & ELEVEN K.I.A.<br><br>
+                    > DUSTIN CLAIMS HE HAS A SCHEMATIC TO BUILD A 'DEMO-TRAP'.<br>
+                    > REQUIRES MATERIALS FROM LAB CORE.<br>
+                    > SELECT TACTIC DOORS:<br>
+                </p>
+                <div class="timer-bar-container">
+                    <div class="timer-bar anim-timer"></div>
+                </div>
+                <div class="door-container door-container-2">
+                    <div class="door-wrapper">
+                        <div class="door-glow option-a-glow"></div><label for="dustin-route-radio"
+                            class="door cmd-door"><span class="door-text">> TACTIC: RADIO HOPPER</span></label>
+                    </div>
+                    <div class="door-wrapper">
+                        <div class="door-glow option-c-glow"></div><label for="dustin-route-run"
+                            class="door cmd-door psychic-hint"><span class="door-text">> TACTIC: RUN TO
+                                LAB</span></label>
+                    </div>
+                </div>
+                <div class="timeout-screen anim-timeout">
+                    <h1 class="alert-text flash-anim">MAULED</h1><button type="reset" class="cmd-btn">SYSTEM
+                        REBOOT</button><label for="start-game" class="cmd-btn tank-rez">> DEPLOY EXTRA LIFE << /label>
+                </div>
+            </div>
+
+
+            <!-- ================= PHASE 3 (THE TOOLKIT) ================= -->
+
+            <!-- Mike @ Infirmary -->
+            <div id="sc-3-m-inf" class="scene terminal-box game-level">
+                <p class="sys-text">> INFIRMARY REACHED. ELEVEN CRITICAL. SELECT MEDKIT DOORS:</p>
+                <div class="timer-bar-container">
+                    <div class="timer-bar anim-timer"></div>
+                </div>
+                <div class="door-container door-container-2">
+                    <div class="door-wrapper"><label for="m-med-gauze" class="door cmd-door"><span class="door-text">>
+                                LOOT: GAUZE</span></label></div>
+                    <div class="door-wrapper"><label for="m-med-adrenaline" class="door cmd-door psychic-hint"><span
+                                class="door-text">> LOOT: ADRENALINE</span></label></div>
+                </div>
+                <div class="timeout-screen anim-timeout">
+                    <h1 class="alert-text">FATAL</h1><button type="reset" class="cmd-btn">REBOOT</button><label
+                        for="start-game" class="cmd-btn tank-rez">EXTRA LIFE</label>
+                </div>
+            </div>
+
+            <!-- Mike @ Armory -->
+            <div id="sc-3-m-arm" class="scene terminal-box game-level">
+                <p class="sys-text">> ARMORY REACHED. INVENTORY LIMITED. SELECT WEAPON DOORS:</p>
+                <div class="timer-bar-container">
+                    <div class="timer-bar anim-timer"></div>
+                </div>
+                <div class="door-container door-container-2">
+                    <div class="door-wrapper"><label for="m-arm-shotgun" class="door cmd-door psychic-hint"><span
+                                class="door-text">> LOOT: SHOTGUN</span></label></div>
+                    <div class="door-wrapper"><label for="m-arm-flare" class="door cmd-door"><span class="door-text">>
+                                LOOT: FLARES</span></label></div>
+                </div>
+                <div class="timeout-screen anim-timeout">
+                    <h1 class="alert-text">FATAL</h1><button type="reset" class="cmd-btn">REBOOT</button><label
+                        for="start-game" class="cmd-btn tank-rez">EXTRA LIFE</label>
+                </div>
+            </div>
+
+            <!-- Eleven @ Rift -->
+            <div id="sc-3-el-rift" class="scene terminal-box game-level">
+                <p class="sys-text">> ENTERED UPSIDE DOWN. TOXICITY HIGH. SELECT GEAR:</p>
+                <div class="timer-bar-container">
+                    <div class="timer-bar anim-timer"></div>
+                </div>
+                <div class="door-container door-container-2">
+                    <div class="door-wrapper"><label for="el-rift-hazmat" class="door cmd-door psychic-hint"><span
+                                class="door-text">> EQUIP: HAZMAT SUIT</span></label></div>
+                    <div class="door-wrapper"><label for="el-rift-bait" class="door cmd-door"><span class="door-text">>
+                                EQUIP: MEAT BAIT</span></label></div>
+                </div>
+                <div class="timeout-screen anim-timeout">
+                    <h1 class="alert-text">FATAL</h1><button type="reset" class="cmd-btn">REBOOT</button><label
+                        for="start-game" class="cmd-btn tank-rez">EXTRA LIFE</label>
+                </div>
+            </div>
+
+            <!-- Eleven @ Seal -->
+            <div id="sc-3-el-seal" class="scene terminal-box game-level">
+                <p class="sys-text">> ATTEMPTING CONTAINMENT. SELECT TOOL:</p>
+                <div class="timer-bar-container">
+                    <div class="timer-bar anim-timer"></div>
+                </div>
+                <div class="door-container door-container-2">
+                    <div class="door-wrapper"><label for="el-seal-welder" class="door cmd-door"><span
+                                class="door-text">> EQUIP: ARC WELDER</span></label></div>
+                    <div class="door-wrapper"><label for="el-seal-emp" class="door cmd-door psychic-hint"><span
+                                class="door-text">> EQUIP: PORTABLE EMP</span></label></div>
+                </div>
+                <div class="timeout-screen anim-timeout">
+                    <h1 class="alert-text">FATAL</h1><button type="reset" class="cmd-btn">REBOOT</button><label
+                        for="start-game" class="cmd-btn tank-rez">EXTRA LIFE</label>
+                </div>
+            </div>
+
+            <!-- Dustin @ Radio / Run -->
+            <div id="sc-3-d-any" class="scene terminal-box game-level">
+                <p class="sys-text">> SURROUNDED BY DEMODOGS. SELECT DEFENSE:</p>
+                <div class="timer-bar-container">
+                    <div class="timer-bar anim-timer"></div>
+                </div>
+                <div class="door-container door-container-2">
+                    <div class="door-wrapper"><label for="p4-frontal" class="door cmd-door"><span class="door-text">>
+                                EQUIP: NAIL BAT</span></label></div>
+                    <div class="door-wrapper"><label for="p4-hack" class="door cmd-door psychic-hint"><span
+                                class="door-text">> EQUIP: FIREWORKS</span></label></div>
+                </div>
+                <div class="timeout-screen anim-timeout">
+                    <h1 class="alert-text">FATAL</h1><button type="reset" class="cmd-btn">REBOOT</button><label
+                        for="start-game" class="cmd-btn tank-rez">EXTRA LIFE</label>
+                </div>
+            </div>
+
+
+            <!-- ================= PHASE 4 & 5 (THE INFILTRATION / CLIMAX BOTTLE NECK) ================= -->
+
+            <div id="sc-4-climax" class="scene terminal-box game-level">
+                <p class="sys-text">
+                    > FINAL CONFRONTATION INITIATED.<br>
+                    > MIND FLAYER AVATAR HAS BREACHED THE PERIMETER.<br>
+                    > DEPENDING ON YOUR EXACT HISTORY, ONLY ONE APPROACH WILL WORK.<br>
+                </p>
+                <div class="timer-bar-container">
+                    <div class="timer-bar anim-timer"></div>
+                </div>
+                <!-- CSS PERMALOCKS CONTROL WHAT CAN BE CLICKED HERE -->
+                <div class="door-container door-container-3">
+                    <div class="door-wrapper require-combat">
+                        <div class="door-glow red-glow"></div><label for="end-trigger" class="door cmd-door"><span
+                                class="door-text">> COMMAND: FULL ASSAULT</span></label>
+                    </div>
+                    <div class="door-wrapper require-stealth">
+                        <div class="door-glow cyan-glow"></div><label for="end-trigger" class="door cmd-door"><span
+                                class="door-text">> COMMAND: SNEAK IN VENTS</span></label>
+                    </div>
+                    <div class="door-wrapper require-tech">
+                        <div class="door-glow gold-glow"></div><label for="end-trigger" class="door cmd-door"><span
+                                class="door-text">> COMMAND: HACK CORE</span></label>
+                    </div>
+                </div>
+                <div class="timeout-screen anim-timeout">
+                    <h1 class="alert-text flash-anim">ANNIHILATED</h1><button type="reset" class="cmd-btn">SYSTEM
+                        REBOOT</button><label for="start-game" class="cmd-btn tank-rez">> DEPLOY EXTRA LIFE << /label>
+                </div>
+            </div>
+
+            <!-- ENDING CALCULATOR -->
+            <div id="end-calc" class="scene terminal-box game-level">
+                <h1 class="title font-stranger" style="color: #fff;">THE END.</h1>
+                <p class="sys-text">> OPERATION COMPLETE. SURVIVAL RATE: UNKNOWN.</p>
+                <p class="sys-text">> YOUR SPECIFIC COMBINATION OF COMPANION, ROUTE, AND ITEMS DETERMINED HAWKINS' FATE.
+                </p>
+                <button type="reset" class="cmd-btn execute-glow" style="margin-top: 50px;">> INITIATE NEW RUN <<
+                        /button>
+            </div>
+
+        </div>
+    </form>
+</body>
+
+</html>

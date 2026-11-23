@@ -1,0 +1,971 @@
+:root {
+    /* Authentic Stranger Things Web Palette */
+    --st-deep-bg: #0d090a;
+    /* Deep misty black/red */
+    --st-dark-red: #782e1b;
+    /* Shadowed blood red */
+    --st-bright-red: #ff1515;
+    /* Iconic glowing neon red */
+    --st-upside-blue: #1e193c;
+    /* Desaturated navy/teal shadow */
+    --st-teal-glow: #3a5fe5;
+    /* Supernatural energy blue */
+    --st-copper: #d68f66;
+    /* Warm copper/orange accents */
+    --st-off-white: #f9f1e6;
+    /* Analog screen text */
+    --bg-black: #050505;
+}
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--st-deep-bg);
+    background-image: url('stranger-things-background.png');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--st-off-white);
+    /* Avant Garde Gothic alternative for body text */
+    font-family: 'Inter', 'Helvetica Neue', sans-serif;
+    overflow-x: hidden;
+    user-select: none;
+}
+
+/* ========================================================================================= */
+/* THE INTRO SPLASH SEQUENCE (Netflix -> Stranger Things)                                    */
+/* ========================================================================================= */
+#intro-splash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeOutSplash 0s 3.5s forwards;
+    pointer-events: none;
+}
+
+.netflix-logo {
+    color: #E50914;
+    font-family: 'Arial', sans-serif;
+    font-size: 15rem;
+    font-weight: 900;
+    margin: 0;
+    padding: 0;
+    animation: zoomN 3.5s forwards;
+}
+
+#stranger-title-splash {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: transparent;
+    z-index: 9998;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    animation: showStrangerTitle 4.5s 3.5s forwards;
+}
+
+.st-title-logo {
+    font-size: 6rem;
+    text-shadow: 0 0 30px rgba(255, 21, 21, 0.8), 2px 2px 0px #000;
+}
+
+@keyframes fadeOutSplash {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@keyframes zoomN {
+    0% {
+        transform: scale(0.1);
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    90% {
+        transform: scale(4);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(6);
+        opacity: 0;
+    }
+}
+
+@keyframes showStrangerTitle {
+    0% {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    30% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    80% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.1);
+        visibility: hidden;
+    }
+}
+
+/* Delay the main menu appearing until after both intros! (3.5s + 4.5s = ~8s) */
+#game-form {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    animation: revealGame 1s 8s both;
+}
+
+@keyframes revealGame {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* Cinematic OS Effects */
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 100;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    opacity: 0.4;
+}
+
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 99;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.1));
+    background-size: 100% 6px;
+}
+
+.vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 98;
+    background: radial-gradient(circle at center, transparent 30%, rgba(13, 9, 10, 0.95) 100%);
+}
+
+#game-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 1rem;
+    height: 100vh;
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+}
+
+.scene {
+    display: none;
+    margin-top: 5vh;
+}
+
+#phase-0 {
+    display: none;
+    margin-top: 10vh !important;
+}
+
+/* Authentic Typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Cinzel:wght@700&family=Share+Tech+Mono&display=swap');
+
+/* Replacing the cheesy Creepster with Cinzel (closest free web font to Benguiat for the title) */
+.font-stranger {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.font-mono {
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.title {
+    font-size: 4.5rem;
+    margin-bottom: 1rem;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--st-bright-red);
+    text-shadow: 0 0 25px rgba(255, 21, 21, 0.8), 2px 2px 0px #000;
+    text-align: center;
+}
+
+.title.solid {
+    color: var(--st-bright-red);
+    -webkit-text-stroke: 0;
+}
+
+.alert-text {
+    font-size: 2rem;
+    color: var(--st-bright-red);
+    text-shadow: 0 0 20px rgba(255, 21, 21, 0.6);
+    text-align: center;
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.sys-text {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin: 0.8rem 0;
+    color: var(--st-off-white);
+    text-align: center;
+    font-weight: 400;
+}
+
+/* Darker, moodier terminal box with subtle red/blue ambient lighting */
+.terminal-box {
+    border: 1px solid rgba(120, 46, 27, 0.3);
+    background: radial-gradient(circle at top, rgba(30, 25, 60, 0.4), rgba(13, 9, 10, 0.9));
+    padding: 30px;
+    border-radius: 4px;
+    z-index: 20;
+    position: relative;
+    box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+/* HUD */
+#hud {
+    position: fixed;
+    top: 15px;
+    left: 25px;
+    z-index: 101;
+    font-size: 1rem;
+    color: var(--st-copper);
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 1px;
+}
+
+.blink {
+    animation: blink 1.5s infinite alternate;
+}
+
+@keyframes blink {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.2;
+    }
+}
+
+.hud-power-text {
+    display: none;
+    font-weight: bold;
+}
+
+
+/* ========================================================================================= */
+/* THE PHYSICAL DOORS RESTORED (Inside Terminal Aesthetic)                                   */
+/* ========================================================================================= */
+
+.door-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.door-wrapper {
+    position: relative;
+    perspective: 1000px;
+    width: 140px;
+    height: 230px;
+}
+
+.door {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2c1a14, #120905);
+    border: 2px solid #000;
+    border-radius: 2px;
+    box-shadow: inset 0 0 30px #000, 0 15px 25px rgba(0, 0, 0, 0.8);
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform-origin: left;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.door::before {
+    content: '';
+    position: absolute;
+    top: 5%;
+    bottom: 5%;
+    left: 10%;
+    right: 10%;
+    border: 2px solid rgba(0, 0, 0, 0.8);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent);
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+}
+
+.door::after {
+    content: '';
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle at 3px 3px, var(--st-copper), #3a1505);
+    border-radius: 50%;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+}
+
+.door:hover {
+    transform: rotateY(-35deg);
+    background: linear-gradient(135deg, #3d241c, #1f100a);
+    box-shadow: inset 0 0 10px #000, 15px 15px 30px rgba(0, 0, 0, 0.8);
+}
+
+.door-text {
+    color: var(--st-off-white);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s;
+}
+
+/* Authentic Stranger Things Glows */
+.door-glow {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    filter: blur(25px);
+    opacity: 0;
+    transition: opacity 0.5s;
+    z-index: 1;
+    border-radius: 6px;
+}
+
+.door-wrapper:hover .door-glow {
+    opacity: 0.85;
+}
+
+.cyan-glow,
+.option-a-glow {
+    background: var(--st-teal-glow);
+}
+
+.red-glow,
+.option-b-glow {
+    background: var(--st-bright-red);
+}
+
+.gold-glow,
+.option-c-glow {
+    background: var(--st-copper);
+}
+
+.execute-glow-box {
+    background: var(--st-bright-red);
+}
+
+.door-wrapper:hover .option-a-glow~.door .door-text {
+    color: var(--st-teal-glow);
+    text-shadow: 0 0 10px rgba(58, 95, 229, 0.8);
+}
+
+.door-wrapper:hover .option-b-glow~.door .door-text {
+    color: var(--st-bright-red);
+    text-shadow: 0 0 10px rgba(255, 21, 21, 0.8);
+}
+
+.door-wrapper:hover .option-c-glow~.door .door-text {
+    color: var(--st-copper);
+    text-shadow: 0 0 10px rgba(214, 143, 102, 0.8);
+}
+
+.execute-door {
+    border-color: rgba(255, 21, 21, 0.4);
+}
+
+.execute-door .door-text {
+    color: var(--st-bright-red);
+    font-size: 1.3rem;
+}
+
+.door-wrapper:hover .execute-door .door-text {
+    text-shadow: 0 0 15px var(--st-bright-red);
+    color: #fff;
+}
+
+/* The Psychic True Sight Hint - GLOWS COPPER/GOLD */
+.psychic-hint {
+    transition: all 0.3s;
+}
+
+/* ========================================================================================= */
+/* THE 3D CSS RUNNING MAN (PURE GEOMETRY & KEYFRAMES)                                        */
+/* ========================================================================================= */
+
+#runner-stage {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40vh;
+    display: none;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 1;
+    perspective: 800px;
+}
+
+/* Base Running Animations (1s cycle) */
+.css-runner {
+    position: relative;
+    width: 60px;
+    height: 180px;
+    bottom: 50px;
+    transform-style: preserve-3d;
+    animation: runnerBob 0.6s infinite alternate ease-in-out;
+}
+
+/* Restyled Body Parts to be darker, shadowed silhouettes */
+.runner-head {
+    position: absolute;
+    top: 0;
+    left: 5px;
+    width: 50px;
+    height: 50px;
+    background: #111;
+    border-radius: 5px;
+    box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 255, 255, 0.1);
+    z-index: 10;
+    border: 1px solid #333;
+}
+
+.runner-torso {
+    position: absolute;
+    top: 55px;
+    left: 10px;
+    width: 40px;
+    height: 75px;
+    background: #1a1a1a;
+    border-radius: 4px;
+    z-index: 5;
+    box-shadow: inset -5px 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.runner-arm {
+    position: absolute;
+    top: 60px;
+    width: 14px;
+    height: 65px;
+    background: #222;
+    border-radius: 7px;
+    transform-origin: top center;
+    box-shadow: inset -2px 0 5px rgba(0, 0, 0, 0.8);
+}
+
+.arm-left {
+    left: -10px;
+    animation: swingLeftArm 1.2s infinite alternate ease-in-out;
+    z-index: 4;
+    background: #0f0f0f;
+}
+
+.arm-right {
+    right: -10px;
+    animation: swingRightArm 1.2s infinite alternate ease-in-out;
+    z-index: 6;
+}
+
+.runner-leg {
+    position: absolute;
+    top: 125px;
+    width: 16px;
+    height: 75px;
+    background: #222;
+    border-radius: 8px;
+    transform-origin: top center;
+    box-shadow: inset -2px 0 5px rgba(0, 0, 0, 0.8);
+}
+
+.leg-left {
+    left: 10px;
+    animation: swingRightArm 1.2s infinite alternate ease-in-out;
+    z-index: 4;
+    background: #0f0f0f;
+}
+
+.leg-right {
+    right: 10px;
+    animation: swingLeftArm 1.2s infinite alternate ease-in-out;
+    z-index: 6;
+}
+
+/* Particles now look like the Upside Down floating spores */
+.ambient-spores {
+    position: absolute;
+    top: 0;
+    left: -50vw;
+    width: 200vw;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(200, 200, 220, 0.6) 1px, transparent 2px),
+        radial-gradient(circle at 70% 60%, rgba(200, 200, 220, 0.4) 2px, transparent 4px),
+        radial-gradient(circle at 40% 80%, rgba(200, 200, 220, 0.5) 1px, transparent 3px);
+    background-size: 150px 150px;
+    opacity: 0.15;
+    animation: sporeDrift 8s infinite linear;
+    pointer-events: none;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+}
+
+/* Keyframes */
+@keyframes runnerBob {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes swingLeftArm {
+    from {
+        transform: rotate(50deg);
+    }
+
+    to {
+        transform: rotate(-50deg);
+    }
+}
+
+@keyframes swingRightArm {
+    from {
+        transform: rotate(-50deg);
+    }
+
+    to {
+        transform: rotate(50deg);
+    }
+}
+
+@keyframes sporeDrift {
+    from {
+        transform: translateZ(0) translateY(0) translateX(0);
+    }
+
+    to {
+        transform: translateZ(200px) translateY(-50px) translateX(-50px);
+    }
+}
+
+/* Fade In Animation */
+@keyframes screenWarp {
+    0% {
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.game-level {
+    animation: screenWarp 1.5s ease-out forwards;
+}
+
+
+/* ========================================================================================= */
+/* CSS RULE LOGIC FOR POWERS & ANIMATION OVERRIDES                                           */
+/* ========================================================================================= */
+
+/* Power 1: THE SPRINTER */
+#power-sprint:checked~#game-container .scene .anim-timer {
+    animation: shrinkTimer 15s linear forwards !important;
+}
+
+#power-sprint:checked~#game-container .scene .anim-timeout {
+    animation: triggerTimeout 0.1s 15s forwards !important;
+}
+
+#power-sprint:checked~#game-container #runner-stage .css-runner {
+    animation-duration: 0.25s;
+}
+
+#power-sprint:checked~#game-container #runner-stage .runner-arm,
+#power-sprint:checked~#game-container #runner-stage .runner-leg {
+    animation-duration: 0.5s;
+}
+
+#power-sprint:checked~#game-container #runner-stage .ambient-spores {
+    animation-duration: 4s;
+    opacity: 0.3;
+}
+
+/* Power 2: THE TANK */
+.tank-rez {
+    display: none;
+    margin-top: 25px;
+}
+
+#power-tank:checked~#game-container .timeout-screen .tank-rez {
+    display: inline-block;
+}
+
+#power-tank:checked~#game-container #runner-stage .css-runner {
+    filter: drop-shadow(0 0 25px var(--st-bright-red));
+}
+
+#power-tank:checked~#game-container #runner-stage .runner-head,
+#power-tank:checked~#game-container #runner-stage .runner-torso {
+    border-color: var(--st-bright-red);
+}
+
+/* Power 3: THE PSYCHIC */
+#power-psychic:checked~#game-container .psychic-hint {
+    border-color: rgba(214, 143, 102, 0.4);
+    background: rgba(214, 143, 102, 0.05);
+}
+
+#power-psychic:checked~#game-container .psychic-hint .door-text {
+    color: var(--st-copper);
+}
+
+#power-psychic:checked~#game-container #runner-stage .runner-head {
+    background: var(--st-copper);
+    box-shadow: 0 0 40px var(--st-copper);
+    border: none;
+}
+
+
+/* Standard Timers using Red/Copper scale */
+.timer-bar-container {
+    width: 100%;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 25px 0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.timer-bar {
+    height: 100%;
+    width: 100%;
+    background: var(--st-off-white);
+    transform-origin: left;
+    box-shadow: 0 0 10px var(--st-off-white);
+}
+
+.timeout-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: rgba(13, 9, 10, 0.98);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.anim-timer {
+    animation: shrinkTimer 10s linear forwards;
+}
+
+.anim-timeout {
+    animation: triggerTimeout 0.1s 10s forwards;
+}
+
+.cmd-btn {
+    background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--st-off-white);
+    padding: 15px 30px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    display: inline-block;
+    transition: 0.3s;
+    text-decoration: none;
+    border-radius: 4px;
+    letter-spacing: 1px;
+}
+
+.cmd-btn:hover {
+    background: rgba(255, 21, 21, 0.1);
+    border-color: var(--st-bright-red);
+    color: var(--st-bright-red);
+    box-shadow: 0 0 20px rgba(255, 21, 21, 0.3);
+    transform: translateY(-3px);
+}
+
+@keyframes shrinkTimer {
+    from {
+        transform: scaleX(1);
+        background: var(--st-off-white);
+        box-shadow: 0 0 10px var(--st-off-white);
+    }
+
+    60% {
+        background: var(--st-copper);
+        box-shadow: 0 0 15px var(--st-copper);
+    }
+
+    to {
+        transform: scaleX(0);
+        background: var(--st-bright-red);
+        box-shadow: 0 0 20px var(--st-bright-red);
+    }
+}
+
+@keyframes triggerTimeout {
+    to {
+        opacity: 1;
+        pointer-events: all;
+    }
+}
+
+/* ========================================================================================= */
+/* THE MULTIVERSE CSS STATE MACHINE (5-PHASES)                                               */
+/* ========================================================================================= */
+.state-tracker {
+    display: none;
+}
+
+#game-form:not(:has(#power-sprint:checked)):not(:has(#power-tank:checked)):not(:has(#power-psychic:checked)) #hud .none {
+    display: inline;
+}
+
+#power-sprint:checked~#hud .sprint {
+    display: inline;
+    color: var(--st-teal-glow) !important;
+    text-shadow: 0 0 10px var(--st-teal-glow);
+}
+
+#power-tank:checked~#hud .tank {
+    display: inline;
+    color: var(--st-bright-red) !important;
+    text-shadow: 0 0 10px var(--st-bright-red);
+}
+
+#power-psychic:checked~#hud .psych {
+    display: inline;
+    color: var(--st-copper) !important;
+    text-shadow: 0 0 10px var(--st-copper);
+}
+
+#start-game:checked~#game-container #runner-stage {
+    display: flex;
+}
+
+#phase-0 {
+    display: block;
+}
+
+#power-sprint:checked~#game-container #phase-0,
+#power-tank:checked~#game-container #phase-0,
+#power-psychic:checked~#game-container #phase-0 {
+    display: none !important;
+}
+
+#power-sprint:checked~#game-container #start-node,
+#power-tank:checked~#game-container #start-node,
+#power-psychic:checked~#game-container #start-node {
+    display: block;
+}
+
+#start-game:checked~#game-container #start-node {
+    display: none !important;
+}
+
+#start-game:checked~#game-container #scene-1 {
+    display: block;
+}
+
+#chose-mike:checked~#game-container #scene-1,
+#chose-eleven:checked~#game-container #scene-1,
+#chose-dustin:checked~#game-container #scene-1 {
+    display: none !important;
+}
+
+/* PHASE 2 */
+#chose-mike:checked~#game-container #scene-2-mike {
+    display: block;
+}
+
+#mike-route-infirmary:checked~#game-container #scene-2-mike,
+#mike-route-armory:checked~#game-container #scene-2-mike {
+    display: none !important;
+}
+
+#chose-eleven:checked~#game-container #scene-2-eleven {
+    display: block;
+}
+
+#el-route-rift:checked~#game-container #scene-2-eleven,
+#el-route-seal:checked~#game-container #scene-2-eleven {
+    display: none !important;
+}
+
+#chose-dustin:checked~#game-container #scene-2-dustin {
+    display: block;
+}
+
+#dustin-route-radio:checked~#game-container #scene-2-dustin,
+#dustin-route-run:checked~#game-container #scene-2-dustin {
+    display: none !important;
+}
+
+/* PHASE 3 */
+#mike-route-infirmary:checked~#game-container #sc-3-m-inf {
+    display: block;
+}
+
+#m-med-gauze:checked~#game-container #sc-3-m-inf,
+#m-med-adrenaline:checked~#game-container #sc-3-m-inf {
+    display: none !important;
+}
+
+#mike-route-armory:checked~#game-container #sc-3-m-arm {
+    display: block;
+}
+
+#m-arm-shotgun:checked~#game-container #sc-3-m-arm,
+#m-arm-flare:checked~#game-container #sc-3-m-arm {
+    display: none !important;
+}
+
+#el-route-rift:checked~#game-container #sc-3-el-rift {
+    display: block;
+}
+
+#el-rift-hazmat:checked~#game-container #sc-3-el-rift,
+#el-rift-bait:checked~#game-container #sc-3-el-rift {
+    display: none !important;
+}
+
+#el-route-seal:checked~#game-container #sc-3-el-seal {
+    display: block;
+}
+
+#el-seal-welder:checked~#game-container #sc-3-el-seal,
+#el-seal-emp:checked~#game-container #sc-3-el-seal {
+    display: none !important;
+}
+
+#dustin-route-radio:checked~#game-container #sc-3-d-any,
+#dustin-route-run:checked~#game-container #sc-3-d-any {
+    display: block;
+}
+
+#p4-frontal:checked~#game-container #sc-3-d-any,
+#p4-hack:checked~#game-container #sc-3-d-any {
+    display: none !important;
+}
+
+/* PHASE 4/5 */
+#m-med-gauze:checked~#game-container #sc-4-climax,
+#m-med-adrenaline:checked~#game-container #sc-4-climax,
+#m-arm-shotgun:checked~#game-container #sc-4-climax,
+#m-arm-flare:checked~#game-container #sc-4-climax,
+#el-rift-hazmat:checked~#game-container #sc-4-climax,
+#el-rift-bait:checked~#game-container #sc-4-climax,
+#el-seal-welder:checked~#game-container #sc-4-climax,
+#el-seal-emp:checked~#game-container #sc-4-climax {
+    display: block;
+}
+
+#end-trigger:checked~#game-container #sc-4-climax {
+    display: none !important;
+}
+
+#end-trigger:checked~#game-container #end-calc {
+    display: block;
+}
+
+/* CLIMAX PERMALOCKS */
+#game-form:not(:has(#m-arm-shotgun:checked)):not(:has(#el-rift-hazmat:checked)) #sc-4-climax .require-combat {
+    pointer-events: none;
+    opacity: 0.2;
+}
+
+#game-form:not(:has(#el-seal-emp:checked)):not(:has(#el-seal-welder:checked)) #sc-4-climax .require-tech {
+    pointer-events: none;
+    opacity: 0.2;
+}
+
+#game-form:not(:has(#m-med-adrenaline:checked)):not(:has(#m-arm-flare:checked)) #sc-4-climax .require-stealth {
+    pointer-events: none;
+    opacity: 0.2;
+    filter: grayscale(1);
+}
